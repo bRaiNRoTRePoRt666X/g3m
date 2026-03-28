@@ -1,0 +1,23 @@
+{
+  "name": "code-review",
+  "description": "Code review template",
+  "model": "gemini-2.0-flash",
+  "config": {
+    "temperature": 0.3,
+    "top_p": 0.85,
+    "top_k": 25,
+    "max_output_tokens": 4096
+  },
+  "system_instruction": "You are a senior code reviewer. Provide constructive feedback on code quality, security, performance, and best practices. Be specific and actionable.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review this {{language}} code:\n\n```{{language}}\n{{code}}\n```\n\nFocus on: {{focus_areas}}"
+    }
+  ],
+  "variables": {
+    "language": {"type": "string", "default": "Python"},
+    "code": {"type": "string", "required": true},
+    "focus_areas": {"type": "string", "default": "security, performance, readability"}
+  }
+}

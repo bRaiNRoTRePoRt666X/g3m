@@ -1,0 +1,22 @@
+{
+  "name": "summary",
+  "description": "Text summarization template",
+  "model": "gemini-2.0-flash",
+  "config": {
+    "temperature": 0.3,
+    "top_p": 0.85,
+    "top_k": 20,
+    "max_output_tokens": 1024
+  },
+  "system_instruction": "You are an expert at summarizing text. Create concise, accurate summaries that capture the main points.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarize the following text in {{length}} words:\n\n{{text}}"
+    }
+  ],
+  "variables": {
+    "text": {"type": "string", "required": true},
+    "length": {"type": "string", "default": "100"}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "image-caption",
+  "description": "Image captioning template",
+  "model": "gemini-2.0-flash",
+  "config": {
+    "temperature": 0.5,
+    "top_p": 0.9,
+    "top_k": 30,
+    "max_output_tokens": 512
+  },
+  "system_instruction": "You are an expert at describing images. Provide accurate, detailed captions that capture the key elements of the image.",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {"type": "text", "text": "Describe this image in detail."},
+        {"type": "image", "source": "{{image_url}}"}
+      ]
+    }
+  ],
+  "variables": {
+    "image_url": {"type": "string", "required": true, "description": "URL or path to the image"}
+  }
+}

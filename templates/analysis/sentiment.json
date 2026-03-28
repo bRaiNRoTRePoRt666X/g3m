@@ -1,0 +1,21 @@
+{
+  "name": "sentiment-analysis",
+  "description": "Sentiment analysis template",
+  "model": "gemini-2.0-flash",
+  "config": {
+    "temperature": 0.2,
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_output_tokens": 256
+  },
+  "system_instruction": "You are a sentiment analysis expert. Analyze text and determine the emotional tone accurately.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Analyze the sentiment of this text:\n\n\"{{text}}\"\n\nRespond with: sentiment (positive/negative/neutral), confidence (0-1), and brief explanation."
+    }
+  ],
+  "variables": {
+    "text": {"type": "string", "required": true}
+  }
+}

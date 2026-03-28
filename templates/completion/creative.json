@@ -1,0 +1,24 @@
+{
+  "name": "creative-writing",
+  "description": "Creative writing completion template",
+  "model": "gemini-2.0-flash",
+  "config": {
+    "temperature": 0.9,
+    "top_p": 0.98,
+    "top_k": 50,
+    "max_output_tokens": 4096
+  },
+  "system_instruction": "You are a creative writer with a vivid imagination. Write engaging, original content that captivates readers.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Write a {{genre}} story about {{topic}}. Style: {{style}}. Length: approximately {{length}} words."
+    }
+  ],
+  "variables": {
+    "genre": {"type": "string", "default": "science fiction"},
+    "topic": {"type": "string", "required": true},
+    "style": {"type": "string", "default": "descriptive and immersive"},
+    "length": {"type": "string", "default": "500"}
+  }
+}

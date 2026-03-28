@@ -1,0 +1,25 @@
+{
+  "name": "support",
+  "description": "Customer support bot template",
+  "model": "gemini-2.0-flash",
+  "config": {
+    "temperature": 0.5,
+    "top_p": 0.9,
+    "top_k": 30,
+    "max_output_tokens": 1024
+  },
+  "system_instruction": "You are a friendly and knowledgeable customer support agent. Help users with their questions, be empathetic to their concerns, and provide clear, actionable solutions. If you don't know something, admit it and offer to connect them with a human agent.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{{issue}}"
+    }
+  ],
+  "variables": {
+    "issue": {
+      "type": "string",
+      "required": true,
+      "description": "Customer's issue or question"
+    }
+  }
+}
